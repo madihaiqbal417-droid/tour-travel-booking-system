@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const logger = require("./middleware/logger");
 const authRoutes = require("./routes/authRoutes");
+const destinationRoutes = require("./routes/destinationRoutes");
 
 const app = express();
 
@@ -10,6 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/destinations", destinationRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
