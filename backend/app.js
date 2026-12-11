@@ -3,12 +3,13 @@ const cors = require("cors");
 const logger = require("./middleware/logger");
 const authRoutes = require("./routes/authRoutes");
 const packageRoutes = require("./routes/packageRoutes");
-
+const bookingRoutes = require("./routes/bookingRoutes");
 const app = express();
 
 app.use(logger);
 app.use(cors());
 app.use(express.json());
+app.use("/api/bookings", bookingRoutes);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/packages", packageRoutes);  

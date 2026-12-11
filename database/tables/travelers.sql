@@ -1,0 +1,7 @@
+CREATE TABLE travelers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  booking_id INT NOT NULL,
+  full_name VARCHAR(100) NOT NULL,
+  age INT NOT NULL,
+  FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE
+);
