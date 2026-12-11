@@ -178,4 +178,30 @@ const updatePackage = async (req, res) => {
     conn.release();
   }
 };
-module.exports = { getPackages, getPackageById, createPackage, updatePackage };
+// DELETE: remove a package (its days are removed automatically)
+const deletePackage = async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const [result] = await pool.execute(
+      "DELETE FROM packages WHERE id = ?",
+      [id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: "Package not found" });
+    }
+
+    res.json({ message: "Package deleted" });
+  } catch (error) {
+    console.log(error);
+
+    if (error.code === "ER_ROW_IS_REFERENCED_2") {
+      return res.status(409).json({
+        message: "This package has bookings and cannot be deleted"
+      });
+    }
+    res.status(500).json({ message: "Database error" });
+  }
+};
+module.exports = { getPackages, getPackageById, createPackage, updatePackage, deletePackage };
