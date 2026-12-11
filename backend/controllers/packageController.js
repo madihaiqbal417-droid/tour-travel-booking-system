@@ -14,7 +14,15 @@ const getPackages = async (req, res) => {
     conditions.push("p.destination_id = ?");
     values.push(req.query.destination);
   }
+   if (req.query.minPrice && !isNaN(req.query.minPrice)) {
+    conditions.push("p.price >= ?");
+    values.push(Number(req.query.minPrice));
+  }
 
+  if (req.query.maxPrice && !isNaN(req.query.maxPrice)) {
+    conditions.push("p.price <= ?");
+    values.push(Number(req.query.maxPrice));
+  }
   const whereSql = conditions.length > 0
     ? "WHERE " + conditions.join(" AND ")
     : "";
