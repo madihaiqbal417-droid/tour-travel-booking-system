@@ -1,12 +1,29 @@
 const pool = require("../db");
 // READ: get packages, one page at a time
+// READ: get packages with filters, one page at a time
 const getPackages = async (req, res) => {
   const page = Math.max(parseInt(req.query.page) || 1, 1);
   const limit = 6;
   const offset = (page - 1) * limit;
 
+  // build the WHERE part step by step
+  const conditions = [];
+  const values = [];
+
+  if (req.query.destination) {
+    conditions.push("p.destination_id = ?");
+    values.push(req.query.destination);
+  }
+
+  const whereSql = conditions.length > 0
+    ? "WHERE " + conditions.join(" AND ")
+    : "";
+
   try {
-    const [countRows] = await pool.query("SELECT COUNT(*) AS total FROM packages");
+    const [countRows] = await pool.query(
+      `SELECT COUNT(*) AS total FROM packages p ${whereSql}`,
+      values
+    );
     const total = countRows[0].total;
 
     const [rows] = await pool.query(
@@ -17,9 +34,10 @@ const getPackages = async (req, res) => {
               d.name AS destination_name
        FROM packages p
        JOIN destinations d ON d.id = p.destination_id
+       ${whereSql}
        ORDER BY p.start_date
        LIMIT ? OFFSET ?`,
-      [limit, offset]
+      [...values, limit, offset]
     );
 
     res.json({
