@@ -103,4 +103,79 @@ const createPackage = async (req, res) => {
     conn.release();
   }
 };
-module.exports = { getPackages, getPackageById, createPackage };
+// UPDATE: change a package and replace its day plan
+const updatePackage = async (req, res) => {
+  const { id } = req.params;
+  const {
+    destination_id, title, description, price,
+    duration_days, start_date, total_seats, image, days
+  } = req.body || {};
+
+  if (!destination_id || !title || !description || !price ||
+      !duration_days || !start_date || !total_seats) {
+    return res.status(400).json({ message: "Please fill in all package fields" });
+  }
+
+  if (!Array.isArray(days) || days.length === 0) {
+    return res.status(400).json({ message: "At least one day is required" });
+  }
+
+  const conn = await pool.getConnection();
+
+  try {
+    await conn.beginTransaction();
+
+    const [existing] = await conn.execute(
+      "SELECT total_seats, seats_left FROM packages WHERE id = ? FOR UPDATE",
+      [id]
+    );
+
+    if (existing.length === 0) {
+      await conn.rollback();
+      return res.status(404).json({ message: "Package not found" });
+    }
+
+    const booked = existing[0].total_seats - existing[0].seats_left;
+
+    if (total_seats < booked) {
+      await conn.rollback();
+      return res.status(400).json({
+        message: "Total seats cannot be less than the " + booked + " already booked"
+      });
+    }
+
+    await conn.execute(
+      `UPDATE packages
+       SET destination_id = ?, title = ?, description = ?, price = ?,
+           duration_days = ?, start_date = ?, total_seats = ?,
+           seats_left = ?, image = COALESCE(?, image)
+       WHERE id = ?`,
+      [destination_id, title, description, price, duration_days,
+       start_date, total_seats, total_seats - booked, image || null, id]
+    );
+
+    await conn.execute("DELETE FROM package_days WHERE package_id = ?", [id]);
+
+    for (let i = 0; i < days.length; i++) {
+      await conn.execute(
+        `INSERT INTO package_days (package_id, day_number, title, description)
+         VALUES (?, ?, ?, ?)`,
+        [id, i + 1, days[i].title, days[i].description || null]
+      );
+    }
+
+    await conn.commit();
+    res.json({ message: "Package updated" });
+  } catch (error) {
+    await conn.rollback();
+    console.log(error);
+
+    if (error.code === "ER_NO_REFERENCED_ROW_2") {
+      return res.status(400).json({ message: "Destination does not exist" });
+    }
+    res.status(500).json({ message: "Database error" });
+  } finally {
+    conn.release();
+  }
+};
+module.exports = { getPackages, getPackageById, createPackage, updatePackage };
