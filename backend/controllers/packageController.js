@@ -23,6 +23,11 @@ const getPackages = async (req, res) => {
     conditions.push("p.price <= ?");
     values.push(Number(req.query.maxPrice));
   }
+    const month = parseInt(req.query.month);
+  if (month >= 1 && month <= 12) {
+    conditions.push("MONTH(p.start_date) = ?");
+    values.push(month);
+  }
   const whereSql = conditions.length > 0
     ? "WHERE " + conditions.join(" AND ")
     : "";
