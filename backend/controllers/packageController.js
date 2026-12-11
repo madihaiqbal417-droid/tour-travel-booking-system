@@ -1,9 +1,15 @@
 const pool = require("../db");
-
-// READ: get all packages
+// READ: get packages, one page at a time
 const getPackages = async (req, res) => {
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  const limit = 6;
+  const offset = (page - 1) * limit;
+
   try {
-    const [rows] = await pool.execute(
+    const [countRows] = await pool.query("SELECT COUNT(*) AS total FROM packages");
+    const total = countRows[0].total;
+
+    const [rows] = await pool.query(
       `SELECT p.id, p.destination_id, p.title, p.description, p.price,
               p.duration_days,
               DATE_FORMAT(p.start_date, '%Y-%m-%d') AS start_date,
@@ -11,9 +17,17 @@ const getPackages = async (req, res) => {
               d.name AS destination_name
        FROM packages p
        JOIN destinations d ON d.id = p.destination_id
-       ORDER BY p.start_date`
+       ORDER BY p.start_date
+       LIMIT ? OFFSET ?`,
+      [limit, offset]
     );
-    res.json(rows);
+
+    res.json({
+      data: rows,
+      page,
+      totalPages: Math.ceil(total / limit),
+      total
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Database error" });
