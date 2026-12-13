@@ -1,0 +1,6 @@
+$kind: http-request
+name: Me without token 401
+description: ""
+url: http://localhost:3000/api/auth/me
+method: GET
+order: 9000

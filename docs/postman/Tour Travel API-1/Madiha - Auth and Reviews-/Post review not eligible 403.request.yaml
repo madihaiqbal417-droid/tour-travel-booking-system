@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/packages/7/reviews
+method: POST
+body:
+  type: json
+  content: '{"rating": 4}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0fne}}"
+order: 18000

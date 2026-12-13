@@ -1,0 +1,19 @@
+$kind: http-request
+name: Post review OK 201
+description: ""
+url: http://localhost:3000/api/packages/7/reviews
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"rating\": 5,\r
+
+    \  \"comment\": \"Great food and guide, loved the old city.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0aex}}"
+order: 16000
