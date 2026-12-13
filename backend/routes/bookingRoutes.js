@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const { createBooking } = require("../controllers/bookingController");
+const { createBooking, getMyBookings, cancelBooking } = require("../controllers/bookingController");
 const { verifyToken } = require("../middleware/auth");
 
-// Only a logged-in user can create a booking
 router.post("/", verifyToken, createBooking);
+router.get("/my", verifyToken, getMyBookings);
+router.put("/:id/cancel", verifyToken, cancelBooking);
 
 module.exports = router;
