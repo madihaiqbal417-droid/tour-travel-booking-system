@@ -3,12 +3,13 @@ const cors = require("cors");
 const logger = require("./middleware/logger");
 const authRoutes = require("./routes/authRoutes");
 const destinationRoutes = require("./routes/destinationRoutes");
-
+const path = require("path");
 const app = express();
 
 app.use(logger);
 app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/destinations", destinationRoutes);
