@@ -1,0 +1,17 @@
+$kind: http-request
+name: Register OK
+description: ""
+url: http://localhost:3000/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Postman User\",\r
+
+    \  \"email\": \"postman@example.com\",\r
+
+    \  \"password\": \"123456\"\r
+
+    }"
+order: 2000

@@ -1,0 +1,12 @@
+$kind: collection
+name: Tour Travel API
+variables:
+  - key: json_web_token_0ykz
+    secret: true
+    disabled: false
+  - key: json_web_token_0aex
+    secret: true
+    disabled: false
+  - key: json_web_token_0fne
+    secret: true
+    disabled: false

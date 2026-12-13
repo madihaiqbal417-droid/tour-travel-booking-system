@@ -1,0 +1,10 @@
+$kind: http-request
+name: Admin test as admin 200
+description: ""
+url: http://localhost:3000/api/auth/admin-test
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ykz}}"
+order: 11000
