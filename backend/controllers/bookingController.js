@@ -83,7 +83,7 @@ const getMyBookings = async (req, res) => {
   }
 };
 
-// Cancel a booking and return the seats
+// Cancel a booking and return the seats (owner or admin)
 const cancelBooking = async (req, res) => {
   try {
     const [rows] = await pool.execute(
@@ -122,4 +122,72 @@ const cancelBooking = async (req, res) => {
   }
 };
 
-module.exports = { createBooking, getMyBookings, cancelBooking };
+// Admin: confirm a pending booking
+const confirmBooking = async (req, res) => {
+  try {
+    const [rows] = await pool.execute(
+      "SELECT status FROM bookings WHERE id = ?",
+      [req.params.id]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Booking not found" });
+    }
+
+    if (rows[0].status !== "Pending") {
+      return res.status(400).json({ message: "Only pending bookings can be confirmed" });
+    }
+
+    await pool.execute(
+      "UPDATE bookings SET status = 'Confirmed' WHERE id = ?",
+      [req.params.id]
+    );
+
+    res.json({ message: "Booking confirmed" });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Database error" });
+  }
+};
+
+// Admin: all bookings with status filter and pagination
+const getAllBookings = async (req, res) => {
+  const page = Number(req.query.page) || 1;
+  const limit = Number(req.query.limit) || 5;
+  const offset = (page - 1) * limit;
+  const status = req.query.status;
+
+  try {
+    let where = "";
+    const params = [];
+
+    if (status) {
+      where = "WHERE b.status = ?";
+      params.push(status);
+    }
+
+    const [rows] = await pool.query(
+      `SELECT b.id, u.name AS customer, p.title AS package, b.num_travelers, b.total_price, b.status, b.booking_date
+       FROM bookings b
+       JOIN users u ON u.id = b.user_id
+       JOIN packages p ON p.id = b.package_id
+       ${where}
+       ORDER BY b.id DESC
+       LIMIT ? OFFSET ?`,
+      [...params, limit, offset]
+    );
+
+    res.json({ page, limit, bookings: rows });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Database error" });
+  }
+};
+
+module.exports = {
+  createBooking,
+  getMyBookings,
+  cancelBooking,
+  confirmBooking,
+  getAllBookings
+};
