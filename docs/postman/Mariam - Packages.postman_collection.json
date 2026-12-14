@@ -1,0 +1,934 @@
+{
+  "info": {
+    "_postman_id": "d121ddab-ff3a-42f9-92be-5bd3cd68df32",
+    "name": "Tour Travel API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60833324",
+    "_collection_link": "https://go.postman.co/collection/60833324-d121ddab-ff3a-42f9-92be-5bd3cd68df32?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Mariam",
+      "item": [
+        {
+          "name": "Login, admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"admin@example.com\",\r\n \"password\": \"admin123\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login, customer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"ayesha@example.com\",\r\n \"password\": \"customer123\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get packages (page 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get packages, page 3 (empty)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages?page=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get packages filtered",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get package by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get package not found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, no token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0kfv}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0nbn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, bad input",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_01u1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": \"x\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, day without title (400)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_01u1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Broken Test Package\",\r\n  \"description\": \"This one should be rolled back.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-20\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"This day is fine.\" },\r\n    { \"description\": \"This day has no title, so it fails.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update package, admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_01u1}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package (Updated)\",\r\n  \"description\": \"An updated package.\",\r\n  \"price\": 9000,\r\n  \"duration_days\": 3,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 25,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" },\r\n    { \"title\": \"Day three\", \"description\": \"Third day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages/14",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "14"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update package, customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0vfj}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package (Updated)\",\r\n  \"description\": \"An updated package.\",\r\n  \"price\": 9000,\r\n  \"duration_days\": 3,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 25,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" },\r\n    { \"title\": \"Day three\", \"description\": \"Third day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update package, not found",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1cnf}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package (Updated)\",\r\n  \"description\": \"An updated package.\",\r\n  \"price\": 9000,\r\n  \"duration_days\": 3,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 25,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" },\r\n    { \"title\": \"Day three\", \"description\": \"Third day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages/999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete package, customer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0gl4}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete package, has bookings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_03iz}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete package, admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_03iz}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages/14",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "14"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, missing fields",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0bee}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": \"x\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, bad price",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0bee}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": -5,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, fake date",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0bee}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-02-31\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, day without title",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0bee}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"x\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, valid",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0bee}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create package, no token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update package, missing fields",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dwa}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"title\": \"x\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages/16",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "16"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update package, valid",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dwa}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"destination_id\": 7,\r\n  \"title\": \"Test Package (Updated)\",\r\n  \"description\": \"A package for testing.\",\r\n  \"price\": 8000,\r\n  \"duration_days\": 2,\r\n  \"start_date\": \"2027-09-12\",\r\n  \"total_seats\": 20,\r\n  \"days\": [\r\n    { \"title\": \"Day one\", \"description\": \"First day.\" },\r\n    { \"title\": \"Day two\", \"description\": \"Second day.\" }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/packages/16",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "16"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_1dwa}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/packages/16",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "packages",
+                "16"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_06t2",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0n0i",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_06ch",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0kfv",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0nbn",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_01u1",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0vfj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1cnf",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0gl4",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_03iz",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0bee",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dwa",
+      "secret": true
+    }
+  ]
+}
