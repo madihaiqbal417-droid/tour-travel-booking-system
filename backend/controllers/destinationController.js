@@ -23,9 +23,31 @@ const validateDestination = (body) => {
 };
 
 const getDestinations = async (req, res) => {
+  const search = (req.query.search || "").trim();
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit) || 6, 1), 50);
+  const offset = (page - 1) * limit;
+  const like = "%" + search + "%";
+
   try {
-    const [rows] = await pool.execute("SELECT * FROM destinations ORDER BY id");
-    res.json(rows);
+    const [countRows] = await pool.query(
+      "SELECT COUNT(*) AS total FROM destinations WHERE name LIKE ? OR province LIKE ?",
+      [like, like]
+    );
+    const total = countRows[0].total;
+
+    const [rows] = await pool.query(
+      "SELECT * FROM destinations WHERE name LIKE ? OR province LIKE ? ORDER BY id LIMIT ? OFFSET ?",
+      [like, like, limit, offset]
+    );
+
+    res.json({
+      data: rows,
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    });
   } catch (error) {
     console.log(error);
     res.status(500).json({ message: "Database error" });
